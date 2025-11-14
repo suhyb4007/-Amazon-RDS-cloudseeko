@@ -1,0 +1,42 @@
+    Deployment Details
+______________________________
+
+1. EC2 Setup (Free Tier)
+
+Launched a EC2 instance 
+Updated system packages
+
+sudo yum update -y
+Installed MariaDB 10.5 client/server using CLI
+sudo yum install mariadb105-server -y
+sudo systemctl start mariadb
+sudo systemctl enable MariaDB
+
+Set Names & Passwords  
+
+2. Created Local Database on EC2
+
+Logged into MariaDB
+
+sudo MySQL
+
+Created database
+
+CREATE DATABASE 
+Created a sample table
+Inserted sample data
+_________________________________________________________
+
+3. Created Amazon RDS Instance (MariaDB 10.5)
+
+Launched RDS MariaDB 10.5
+Set master username/password etc
+Create VPC 
+Added inbound rule for EC2 → RDS connectivity
+__________________________________________________________
+
+4. Migrated EC2 Database → RDS
+Exported database from EC2
+Imported dump into RDS
+Verified migration
+Data successfully appeared in RDS.
